@@ -17,4 +17,13 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::resource('employee',EmployeeController::class);
+// Route::resource('employee',EmployeeController::class);
+Route::controller(EmployeeController::class)->group(function (){
+    Route::get('employees','index');
+    Route::get('employees/create','create');
+    Route::post('employees','store');
+    Route::get('employees/{id}/show','show');
+    Route::get('employees/{id}/edit','edit');
+    Route::put('employees/{id}','update');
+    Route::delete('employees/{id}','destroy');
+});
